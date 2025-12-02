@@ -20,45 +20,70 @@ enum Status {
 
 class ViewController: UIViewController {
     
-    @IBOutlet weak var bg_imgView: UIImageView!
-    @IBOutlet weak var downLoadButton: UIButton!
-    @IBOutlet weak var couponButton: UIButton!
+    @IBOutlet weak var tab01: UIView!
+    @IBOutlet weak var tab02: UIView!
+    @IBOutlet weak var tab03: UIView!
+    @IBOutlet weak var tab04: UIView!
+    
+    @IBOutlet weak var tabbarImageView: UIImageView!
+    
+    @IBOutlet weak var downloadButton: UIButton!
+    @IBOutlet weak var qrButton: UIButton!
+    @IBOutlet weak var numberQRImageView: UIImageView!
+    
+    @IBOutlet weak var firstTab3ImageView: UIImageView!
+    
+    @IBOutlet weak var tab3ScrollView: UIScrollView!
+    
     @IBOutlet weak var isValidView: UIView!
     @IBOutlet weak var topLineView: UIView!
     
     let screenBounds = UIScreen.main.bounds
     var statusHome: Status = .home
     var activityIndicator: NVActivityIndicatorView!
+    var isExpandHome2: Bool = false
     
-    private var maskView: UIView!
-    private var overlayImageView: UIImageView!
+    
+    @IBOutlet weak var countPassword: UILabel!
+    
+    @IBOutlet weak var passwordTextField: UITextField!
+    @IBOutlet weak var tab2CollapseView: UIImageView!
+    @IBOutlet weak var tab2ExpandView: UIScrollView!
+    
+    @IBOutlet weak var constraintTab3FisrtTopTop: NSLayoutConstraint!
+    @IBOutlet weak var constraintTab3FirstTopBottom: NSLayoutConstraint!
+    
+    @IBOutlet weak var constraintTab3_02_topTop: NSLayoutConstraint!
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        maskView = UIView(frame: CGRect(x: 0, y: 0, width: 100, height: 120))
-        maskView.clipsToBounds = true
-        view.addSubview(maskView)
-
-        overlayImageView = UIImageView(frame: screenBounds)
-        overlayImageView.image = UIImage(named: "img_6")
-        overlayImageView.contentMode = .scaleAspectFill
-        maskView.addSubview(overlayImageView)
-        self.view.bringSubviewToFront(self.topLineView)
+        let tap = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
+            view.addGestureRecognizer(tap)
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         navigationController?.setNavigationBarHidden(true, animated: animated)
-        self.isValidView.isHidden = !DataStore.shared.isAfter9PMTomorrowInJapan()
-        self.isValidView.isHidden = true
-        
-        if DataStore.shared.isComplete {
-            self.bg_imgView.image = UIImage(named: "img_6")
-            self.showLoadingView()
-        } else {
-            self.bg_imgView.image = UIImage(named: "img_1")
+        self.countPassword.text = "\(DataStore.shared.countPassword)"
+        if DataStore.shared.checkIfOver24hTokyo() {
+            DataStore.shared.update(isLogin: false)
         }
+        self.isValidView.isHidden = DataStore.shared.isLogin
+        self.statusHome = .home
+        if DataStore.shared.isComplete {
+            self.showLoadingView()
+            
+        } else {
+            
+        }
+        self.configUI()
+        self.numberQRImageView.layer.maskedCorners = [.layerMinXMinYCorner, .layerMinXMaxYCorner, .layerMaxXMaxYCorner]
+        numberQRImageView.layer.cornerRadius = 32.5
+        numberQRImageView.clipsToBounds = true
+    }
+    
+    @objc func dismissKeyboard() {
+        view.endEditing(true)
     }
     
     func showLoadingView() {
@@ -67,79 +92,143 @@ class ViewController: UIViewController {
                                                     type: .ballSpinFadeLoader,
                                                     color: .red,
                                                     padding: 0)
-        
+        self.activityIndicator.stopAnimating()
         activityIndicator.center = view.center
         view.addSubview(activityIndicator)
         
         activityIndicator.startAnimating()
         
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
             self.activityIndicator.stopAnimating()
         }
     }
     
     func configUI() {
+        self.isExpandHome2 = false
+        
         switch self.statusHome {
         case .home:
-            self.downLoadButton.isHidden = true
-            self.couponButton.isHidden = true
-            self.maskView.isHidden = false
-            self.overlayImageView.isHidden = false
-        case .home2, .home4:
-            self.downLoadButton.isHidden = true
-            self.couponButton.isHidden = true
-            self.maskView.isHidden = true
-            self.overlayImageView.isHidden = true
+            tab01.isHidden = false
+            tab02.isHidden = true
+            tab03.isHidden = true
+            tab04.isHidden = true
+            tabbarImageView.image = UIImage(named: "tab_home_01")
+        case .home2:
+            tab01.isHidden = true
+            tab02.isHidden = false
+            tab03.isHidden = true
+            tab04.isHidden = true
+            tabbarImageView.image = UIImage(named: "tab_home_02")
         case .qr1:
-            self.downLoadButton.isHidden = false
-            self.couponButton.isHidden = true
-            self.maskView.isHidden = true
-            self.overlayImageView.isHidden = true
+            tab01.isHidden = true
+            tab02.isHidden = true
+            tab03.isHidden = false
+            tab04.isHidden = true
+            tabbarImageView.image = UIImage(named: "tab_home_03")
+            constraintTab3FisrtTopTop.constant = 0
+            self.constraintTab3FirstTopBottom.constant = 0
+            self.firstTab3ImageView.isHidden = false
+            self.constraintTab3FirstTopBottom.priority = UILayoutPriority(1000)
+            self.constraintTab3_02_topTop.priority = UILayoutPriority(250)
+            
+            downloadButton.isUserInteractionEnabled = true
+            qrButton.isUserInteractionEnabled = false
+            qrButton.backgroundColor = UIColor.color(rgb: 0xD8D8D8)
+            numberQRImageView.image = UIImage(named: "tab3_button_04")
+            self.firstTab3ImageView.image = UIImage(named: "tab3_first")
         case .qr2:
-            self.downLoadButton.isHidden = true
-            self.couponButton.isHidden = false
-            self.maskView.isHidden = true
-            self.overlayImageView.isHidden = true
+            tab01.isHidden = true
+            tab02.isHidden = true
+            tab03.isHidden = false
+            tab04.isHidden = true
+            tabbarImageView.image = UIImage(named: "tab_home_03")
+            self.constraintTab3FisrtTopTop.constant = -0.5
+            self.constraintTab3FirstTopBottom.constant = 0.5
+            self.firstTab3ImageView.isHidden = false
+            self.constraintTab3FirstTopBottom.priority = UILayoutPriority(1000)
+            self.constraintTab3_02_topTop.priority = UILayoutPriority(250)
+            
+            downloadButton.isUserInteractionEnabled = true
+            qrButton.isUserInteractionEnabled = true
+            qrButton.backgroundColor = UIColor.color(rgb: 0xE60012)
+            numberQRImageView.image = UIImage(named: "tab3_button_03")
+            self.firstTab3ImageView.image = UIImage(named: "tab3_first_downloaded")
+        case .home4:
+            tab01.isHidden = true
+            tab02.isHidden = true
+            tab03.isHidden = true
+            tab04.isHidden = false
+            tabbarImageView.image = UIImage(named: "tab_home_04")
         case .qrDone:
-            self.downLoadButton.isHidden = true
-            self.couponButton.isHidden = true
-            self.maskView.isHidden = true
-            self.overlayImageView.isHidden = true
+            tab01.isHidden = true
+            tab02.isHidden = true
+            tab03.isHidden = false
+            tab04.isHidden = true
+            tabbarImageView.image = UIImage(named: "tab_home_03")
+            
+//            self.firstTab3ImageView.isHidden = true
+//            self.constraintTab3FirstTopBottom.priority = UILayoutPriority(250)
+//            self.constraintTab3_02_topTop.priority = UILayoutPriority(1000)
+            downloadButton.isUserInteractionEnabled = true
+            qrButton.isUserInteractionEnabled = false
+            qrButton.backgroundColor = UIColor.color(rgb: 0xE60012)
+            numberQRImageView.image = UIImage(named: "tab3_button_04")
+            self.firstTab3ImageView.image = UIImage(named: "tab3_first_done")
         }
     }
     
-    @IBAction func didTappedCancelButton(_ sender: Any)
-    {
-        let homeVC = HomeViewController()
-        navigationController?.pushViewController(homeVC, animated: false)
+    @IBAction func didTapeedLogin(_ sender: Any) {
+        let password = passwordTextField.text ?? ""
+        let isValid = checkPassword(password, validView: isValidView)
+        if isValid {
+            DataStore.shared.update(lastLoginDate: Date())
+        } else {
+            showWrongPasswordAlert(on: self)
+        }
+        
+        DataStore.shared.update(isLogin: isValid)
     }
     
+    func checkPassword(_ password: String, validView: UIView) -> Bool {
+        view.endEditing(true)
+        if password == DataStore.shared.currentPass() {
+            let count = DataStore.shared.countPassword
+            let x = count + 1
+            DataStore.shared.update(countPassword: x)
+            validView.isHidden = true
+            return true
+        } else {
+            validView.isHidden = false
+            return false
+        }
+    }
+    
+    
     @IBAction func didTappedHomeButton(_ sender: Any) {
-        self.bg_imgView.image = UIImage(named: "img_1")
+        self.tab3ScrollView.setContentOffset(.zero, animated: false)
         self.statusHome = .home
         configUI()
     }
     
     @IBAction func didTappedHome2Button(_ sender: Any) {
-        self.bg_imgView.image = UIImage(named: "img_8")
+        self.tab3ScrollView.setContentOffset(.zero, animated: false)
+        self.isExpandHome2 = false
+        updateUIHome2()
         self.statusHome = .home2
         configUI()
     }
     
-    
     @IBAction func didTappedQrButton(_ sender: Any) {
         if DataStore.shared.isComplete {
             self.statusHome = .qrDone
-            self.bg_imgView.image = UIImage(named: "img_601")
         } else {
             self.statusHome = .qr1
-            self.bg_imgView.image = UIImage(named: "img_2")
         }
         configUI()
     }
     
     @IBAction func didTappedHome4Button(_ sender: Any) {
-        self.bg_imgView.image = UIImage(named: "img_7")
+        self.tab3ScrollView.setContentOffset(.zero, animated: false)
         self.statusHome = .home4
         configUI()
     }
@@ -148,23 +237,31 @@ class ViewController: UIViewController {
         if let url = URL(string: "https://auth.7id.omni7.jp/login-id/input?appid=bpc&userhash=GZKS74DFBQP6VCNTDWUWAER732PBZGPIV2AGS6I&ts=1762610319&tn=1762610319342GZKS74DFBQP6VCNTDWUWAER732PBZGPIV2AGS6I990&sig=2333f9b4d35c95909b17bfdb9827bee74a0a56de&ksappcd=03&ksappsitecd=0003&r_url=&utmparam=utm_campaign%3Diy_7mp%26utm_medium%3Dapp%26utm_source%3Dapp_iy") {
             UIApplication.shared.open(url, options: [:], completionHandler: nil)
         }
-        
-        if DataStore.shared.isComplete {
-            self.bg_imgView.image = UIImage(named: "img_6")
-        } else {
-            self.bg_imgView.image = UIImage(named: "img_1")
-        }
-        self.statusHome = .home
-        configUI()
-        
     }
     
+    @IBAction func didTappedExpandHome2Button(_ sender: Any) {
+        self.isExpandHome2 = true
+        updateUIHome2()
+    }
+    
+    func updateUIHome2() {
+        if self.isExpandHome2 {
+            tab2ExpandView.isHidden = false
+            tab2CollapseView.isHidden = true
+        } else {
+            tab2ExpandView.isHidden = true
+            tab2CollapseView.isHidden = false
+        }
+    }
     
     @IBAction func didTappedDownloadButton(_ sender: Any) {
-        self.statusHome = .qr2
-        configUI()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
-            self.bg_imgView.image = UIImage(named: "img_3")
+        if self.statusHome == .qr1 {
+            self.statusHome = .qr2
+        } else if self.statusHome == .qr2 {
+            self.statusHome = .qr1
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+            self.configUI()
         }
     }
     
@@ -186,6 +283,7 @@ class ViewController: UIViewController {
             
             let homeVC = HomeViewController()
             self.navigationController?.pushViewController(homeVC, animated: false)
+            self.tab3ScrollView.setContentOffset(.zero, animated: false)
         }
         
         let cancelAction = UIAlertAction(title: "キャンセル", style: .default) { _ in
@@ -196,6 +294,16 @@ class ViewController: UIViewController {
         alert.addAction(cancelAction)
         
         viewController.present(alert, animated: true, completion: nil)
+    }
+    
+    func showWrongPasswordAlert(on viewController: UIViewController) {
+        let alert = UIAlertController(
+            title: "Sai mật khẩu rồi",
+            message: "Nhập lại đi mày 😅",
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        viewController.present(alert, animated: true)
     }
 }
 
