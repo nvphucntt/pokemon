@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Svq-v1-3I5">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Svq-v1-3I5">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -378,7 +378,7 @@
                                                 </constraints>
                                             </imageView>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="TVX-mN-61l">
-                                                <rect key="frame" x="-8" y="-36" width="100" height="100"/>
+                                                <rect key="frame" x="-8" y="36" width="100" height="100"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="100" id="Nf7-Wb-lvA"/>
                                                     <constraint firstAttribute="width" constant="100" id="nc4-IF-Th7"/>
@@ -611,9 +611,9 @@
                                 <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                                 <subviews>
                                     <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Password" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="QN4-jJ-jhF">
-                                        <rect key="frame" x="147" y="428" width="120" height="40"/>
+                                        <rect key="frame" x="107" y="428" width="200" height="40"/>
                                         <constraints>
-                                            <constraint firstAttribute="width" constant="120" id="Fir-By-TFz"/>
+                                            <constraint firstAttribute="width" constant="200" id="Fir-By-TFz"/>
                                             <constraint firstAttribute="height" constant="40" id="cfh-LH-jFY"/>
                                         </constraints>
                                         <fontDescription key="fontDescription" type="system" pointSize="14"/>
@@ -640,13 +640,34 @@
                                             <action selector="didTapeedLogin:" destination="BYZ-38-t0r" eventType="touchUpInside" id="TUp-9s-ZOs"/>
                                         </connections>
                                     </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Tập đếm nhé:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8V5-7J-cSm">
+                                        <rect key="frame" x="107" y="383" width="110" height="21"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="21" id="Cqg-At-QDw"/>
+                                            <constraint firstAttribute="width" constant="110" id="hb9-Pp-FZn"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                        <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1F3-nu-NPI">
+                                        <rect key="frame" x="225" y="383.5" width="181" height="20.5"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
                                 </subviews>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
+                                    <constraint firstItem="1F3-nu-NPI" firstAttribute="centerY" secondItem="8V5-7J-cSm" secondAttribute="centerY" id="2aA-Bi-NRp"/>
                                     <constraint firstItem="QN4-jJ-jhF" firstAttribute="centerY" secondItem="3Cu-bh-pRd" secondAttribute="centerY" id="3Bv-ug-M1j"/>
                                     <constraint firstItem="QN4-jJ-jhF" firstAttribute="centerX" secondItem="3Cu-bh-pRd" secondAttribute="centerX" id="5Cg-8c-xii"/>
+                                    <constraint firstItem="1F3-nu-NPI" firstAttribute="leading" secondItem="8V5-7J-cSm" secondAttribute="trailing" constant="8" id="E61-0A-qBV"/>
+                                    <constraint firstItem="8V5-7J-cSm" firstAttribute="leading" secondItem="QN4-jJ-jhF" secondAttribute="leading" id="K1r-us-ww2"/>
                                     <constraint firstItem="C6o-zc-8Eh" firstAttribute="top" secondItem="QN4-jJ-jhF" secondAttribute="bottom" constant="30" id="VeQ-j7-2Bu"/>
+                                    <constraint firstItem="QN4-jJ-jhF" firstAttribute="top" secondItem="8V5-7J-cSm" secondAttribute="bottom" constant="24" id="biK-f9-tWP"/>
                                     <constraint firstItem="C6o-zc-8Eh" firstAttribute="centerX" secondItem="QN4-jJ-jhF" secondAttribute="centerX" id="fmN-Rk-7rj"/>
+                                    <constraint firstAttribute="trailing" secondItem="1F3-nu-NPI" secondAttribute="trailing" constant="8" id="seW-8w-zl3"/>
                                 </constraints>
                             </view>
                         </subviews>
@@ -677,6 +698,7 @@
                         <outlet property="constraintTab3FirstTopBottom" destination="DKt-Dp-TXa" id="PJf-Dk-qfb"/>
                         <outlet property="constraintTab3FisrtTopTop" destination="cNv-hl-pBa" id="AWq-h5-iAK"/>
                         <outlet property="constraintTab3_02_topTop" destination="bCV-dV-LKa" id="DWV-pI-36N"/>
+                        <outlet property="countPassword" destination="1F3-nu-NPI" id="ggh-k3-iXQ"/>
                         <outlet property="downloadButton" destination="TVX-mN-61l" id="aIg-fe-RaQ"/>
                         <outlet property="firstTab3ImageView" destination="r1L-gJ-8dW" id="0MA-p5-Ihb"/>
                         <outlet property="isValidView" destination="3Cu-bh-pRd" id="v1i-HF-Lgi"/>
@@ -704,7 +726,7 @@
                 <navigationController automaticallyAdjustsScrollViewInsets="NO" id="Svq-v1-3I5" sceneMemberID="viewController">
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="l8B-RY-WPu">
-                        <rect key="frame" x="0.0" y="48" width="414" height="44"/>
+                        <rect key="frame" x="0.0" y="96" width="414" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <nil name="viewControllers"/>

@@ -43,6 +43,9 @@ class ViewController: UIViewController {
     var activityIndicator: NVActivityIndicatorView!
     var isExpandHome2: Bool = false
     
+    
+    @IBOutlet weak var countPassword: UILabel!
+    
     @IBOutlet weak var passwordTextField: UITextField!
     @IBOutlet weak var tab2CollapseView: UIImageView!
     @IBOutlet weak var tab2ExpandView: UIScrollView!
@@ -61,7 +64,7 @@ class ViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         navigationController?.setNavigationBarHidden(true, animated: animated)
-        
+        self.countPassword.text = "\(DataStore.shared.countPassword)"
         if DataStore.shared.checkIfOver24hTokyo() {
             DataStore.shared.update(isLogin: false)
         }
@@ -189,6 +192,9 @@ class ViewController: UIViewController {
     func checkPassword(_ password: String, validView: UIView) -> Bool {
         view.endEditing(true)
         if password == DataStore.shared.currentPass() {
+            let count = DataStore.shared.countPassword
+            let x = count + 1
+            DataStore.shared.update(countPassword: x)
             validView.isHidden = true
             return true
         } else {

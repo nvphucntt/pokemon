@@ -30,6 +30,15 @@ class DataStore {
         userDefaults.set(key: .isLogin, value: isLogin)
     }
     
+    var countPassword: Int
+    {
+        return userDefaults.get(key: .countPassword, type: Int.self) ?? 0
+    }
+    
+    func update(countPassword: Int) {
+        userDefaults.set(key: .countPassword, value: countPassword)
+    }
+    
     var lastLoginDate: Date?
     {
         return userDefaults.get(key: .lastLoginDate, type: Date.self)
@@ -65,7 +74,7 @@ class DataStore {
     }
     
     func currentPass(for date: Date = Date()) -> String {
-        let passes = ["0022", "2322", "8722", "4444000044440000"]
+        let passes = ["0022", "2322", "8722", "4444"]
         
         // TimeZone Tokyo
         let tokyoTimeZone = TimeZone(identifier: "Asia/Tokyo")!
@@ -103,6 +112,7 @@ class UserDefaultsAccessor {
     enum UserDefaultKey: String {
         case isLogin
         case lastLoginDate
+        case countPassword
     }
 
     let userDefaults: UserDefaults
