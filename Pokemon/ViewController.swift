@@ -36,6 +36,7 @@ class ViewController: UIViewController {
     @IBOutlet weak var tab3ScrollView: UIScrollView!
     
     @IBOutlet weak var isValidView: UIView!
+    @IBOutlet weak var emptyView: UIView!
     @IBOutlet weak var topLineView: UIView!
     
     let screenBounds = UIScreen.main.bounds
@@ -69,6 +70,8 @@ class ViewController: UIViewController {
             DataStore.shared.update(isLogin: false)
         }
         self.isValidView.isHidden = DataStore.shared.isLogin
+        self.emptyView.isHidden = !DataStore.shared.isAfterEventDate()
+        
         self.statusHome = .home
         if DataStore.shared.isComplete {
             self.showLoadingView()

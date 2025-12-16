@@ -105,6 +105,25 @@ class DataStore {
         let index = min(daysPassed, passes.count - 1)
         return passes[index]
     }
+    
+    func isAfterEventDate() -> Bool {
+        var components = DateComponents()
+        components.year = 2026
+        components.month = 01
+        components.day = 12
+        components.hour = 0
+        components.minute = 0
+        components.second = 1
+        let tokyoTimeZone = TimeZone(identifier: "Asia/Tokyo")!
+        var calendar = Calendar.current
+        calendar.timeZone = tokyoTimeZone
+        
+        guard let targetDate = calendar.date(from: components) else {
+            return false
+        }
+
+        return Date() >= targetDate
+    }
 }
 
 class UserDefaultsAccessor {
