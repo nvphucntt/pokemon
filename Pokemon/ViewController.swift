@@ -56,6 +56,12 @@ class ViewController: UIViewController {
     
     @IBOutlet weak var constraintTab3_02_topTop: NSLayoutConstraint!
     
+    @IBOutlet weak var emailLabel: UILabel!
+    @IBOutlet weak var userNameView: UIView!
+    @IBOutlet weak var emailTextField: UITextField!
+    @IBOutlet weak var passEmailTextField: UITextField!
+    
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         let tap = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
@@ -69,6 +75,11 @@ class ViewController: UIViewController {
         if DataStore.shared.checkIfOver24hTokyo() {
             DataStore.shared.update(isLogin: false)
         }
+        
+        let email = DataStore.shared.userName
+        self.emailLabel.text = email
+        self.userNameView.isHidden = (DataStore.shared.listUserName.contains(email))
+        
         self.isValidView.isHidden = DataStore.shared.isLogin
         self.emptyView.isHidden = !DataStore.shared.isAfterEventDate()
         
@@ -169,9 +180,9 @@ class ViewController: UIViewController {
             tab04.isHidden = true
             tabbarImageView.image = UIImage(named: "tab_home_03")
             
-//            self.firstTab3ImageView.isHidden = true
-//            self.constraintTab3FirstTopBottom.priority = UILayoutPriority(250)
-//            self.constraintTab3_02_topTop.priority = UILayoutPriority(1000)
+            //            self.firstTab3ImageView.isHidden = true
+            //            self.constraintTab3FirstTopBottom.priority = UILayoutPriority(250)
+            //            self.constraintTab3_02_topTop.priority = UILayoutPriority(1000)
             downloadButton.isUserInteractionEnabled = true
             qrButton.isUserInteractionEnabled = false
             qrButton.backgroundColor = UIColor.color(rgb: 0xE60012)
@@ -179,6 +190,24 @@ class ViewController: UIViewController {
             self.firstTab3ImageView.image = UIImage(named: "tab3_first_done")
         }
     }
+    
+    @IBAction func didTappedValidateUserName(_ sender: Any) {
+        let email = self.emailTextField.text ?? ""
+        let passEmail = self.passEmailTextField.text ?? ""
+        
+        if DataStore.shared.listUserName.contains(email) {
+            if passEmail == DataStore.shared.curPass {
+                self.userNameView.isHidden = true
+                DataStore.shared.update(userName: email)
+                self.emailLabel.text = email
+            } else {
+                showWrongEmailAlert(on: self)
+            }
+        } else {
+            showWrongEmailAlert(on: self)
+        }
+    }
+    
     
     @IBAction func didTapeedLogin(_ sender: Any) {
         let password = passwordTextField.text ?? ""
@@ -301,8 +330,18 @@ class ViewController: UIViewController {
     
     func showWrongPasswordAlert(on viewController: UIViewController) {
         let alert = UIAlertController(
-            title: "Sai mật khẩu rồi",
-            message: "Nhập lại đi mày 😅",
+            title: "ERROR",
+            message: "OTP đã được sử dụng \n Vui lòng thử lại.",
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        viewController.present(alert, animated: true)
+    }
+    
+    func showWrongEmailAlert(on viewController: UIViewController) {
+        let alert = UIAlertController(
+            title: "ERROR",
+            message: "Email hoặc mật khẩu không đúng \n Vui lòng thử lại.",
             preferredStyle: .alert
         )
         alert.addAction(UIAlertAction(title: "OK", style: .default))

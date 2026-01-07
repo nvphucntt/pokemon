@@ -15,6 +15,9 @@ class DataStore {
     
     static let USER_DEFAULT_DEBUG = (Bundle.main.bundleIdentifier ?? "com.au.app5g.work") + ".debug"
     
+    let listUserName: [String] = ["phudano", "quanganh28092@icloud.com"]
+    
+    let curPass = "Garen147@"
     
     private var userDefaults = UserDefaultsAccessor()
     var debugUserDefaults = UserDefaultsAccessor(userDefaults: UserDefaults.init(suiteName: USER_DEFAULT_DEBUG)!)
@@ -28,6 +31,15 @@ class DataStore {
     
     func update(isLogin: Bool) {
         userDefaults.set(key: .isLogin, value: isLogin)
+    }
+    
+    var userName: String
+    {
+        return userDefaults.get(key: .userName, type: String.self) ?? ""
+    }
+    
+    func update(userName: String) {
+        userDefaults.set(key: .userName, value: userName)
     }
     
     var countPassword: Int
@@ -74,7 +86,7 @@ class DataStore {
     }
     
     func currentPass(for date: Date = Date()) -> String {
-        let passes = ["0022", "2322", "8722", "4444"]
+        let passes = ["Garen147@", "Garen147@", "Garen147@", "Garen147@", "283829832983982983"]
         
         // TimeZone Tokyo
         let tokyoTimeZone = TimeZone(identifier: "Asia/Tokyo")!
@@ -82,9 +94,9 @@ class DataStore {
         calendar.timeZone = tokyoTimeZone
         
         var startComponents = DateComponents()
-        startComponents.year = 2025
-        startComponents.month = 11
-        startComponents.day = 14
+        startComponents.year = 2026
+        startComponents.month = 1
+        startComponents.day = 9
         startComponents.hour = 0
         startComponents.minute = 0
         startComponents.second = 0
@@ -132,6 +144,7 @@ class UserDefaultsAccessor {
         case isLogin
         case lastLoginDate
         case countPassword
+        case userName
     }
 
     let userDefaults: UserDefaults
