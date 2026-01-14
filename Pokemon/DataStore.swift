@@ -86,7 +86,7 @@ class DataStore {
     }
     
     func currentPass(for date: Date = Date()) -> String {
-        let passes = ["Garen147@", "Garen147@", "Garen147@", "Garen147@", "283829832983982983"]
+        let passes = ["Garen147@", "Garen147@", "Garen147@", "Garen147@"]
         
         // TimeZone Tokyo
         let tokyoTimeZone = TimeZone(identifier: "Asia/Tokyo")!
@@ -121,8 +121,8 @@ class DataStore {
     func isAfterEventDate() -> Bool {
         var components = DateComponents()
         components.year = 2026
-        components.month = 01
-        components.day = 12
+        components.month = 10
+        components.day = 30
         components.hour = 0
         components.minute = 0
         components.second = 1
