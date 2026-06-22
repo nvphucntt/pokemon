@@ -12,8 +12,6 @@ enum Status {
     case tab1
     case tab2
     case tab3
-    case tab4
-    case tab5
     
 }
 
@@ -22,8 +20,6 @@ class ViewController: UIViewController {
     @IBOutlet weak var tab01: UIView!
     @IBOutlet weak var tab02: UIView!
     @IBOutlet weak var tab03: UIView!
-    @IBOutlet weak var tab04: UIView!
-    @IBOutlet weak var tab05: UIView!
     
     @IBOutlet weak var tabbarImageView: UIImageView!
     
@@ -105,38 +101,17 @@ class ViewController: UIViewController {
             tab01.isHidden = false
             tab02.isHidden = true
             tab03.isHidden = true
-            tab04.isHidden = true
-            tab05.isHidden = true
             tabbarImageView.image = UIImage(named: "tab_home_01")
         case .tab2:
             tab01.isHidden = true
             tab02.isHidden = false
             tab03.isHidden = true
-            tab04.isHidden = true
-            tab05.isHidden = true
             tabbarImageView.image = UIImage(named: "tab_home_02")
         case .tab3:
             tab01.isHidden = true
             tab02.isHidden = true
             tab03.isHidden = false
-            tab04.isHidden = true
-            tab05.isHidden = true
             tabbarImageView.image = UIImage(named: "tab_home_03")
-           
-        case .tab4:
-            tab01.isHidden = true
-            tab02.isHidden = true
-            tab03.isHidden = true
-            tab04.isHidden = false
-            tab05.isHidden = true
-            tabbarImageView.image = UIImage(named: "tab_home_04")
-        case .tab5:
-            tab01.isHidden = true
-            tab02.isHidden = true
-            tab03.isHidden = true
-            tab04.isHidden = true
-            tab05.isHidden = false
-            tabbarImageView.image = UIImage(named: "tab_home_05")
         }
     }
     
@@ -197,16 +172,6 @@ class ViewController: UIViewController {
     
     @IBAction func didTappedTab3Button(_ sender: Any) {
         self.statusHome = .tab3
-        configUI()
-    }
-    
-    @IBAction func didTappedTab4Button(_ sender: Any) {
-        self.statusHome = .tab4
-        configUI()
-    }
-    
-    @IBAction func didTappedTab5Button(_ sender: Any) {
-        self.statusHome = .tab5
         configUI()
     }
     
